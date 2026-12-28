@@ -1512,3 +1512,10 @@ nav .nav-dropdown-menu a:hover {
         justify-content: center;
     }
 }
+.login-submit:disabled,
+.login-submit:disabled:hover {
+    background: #3D1A0D;
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none;
+}
