@@ -1276,15 +1276,7 @@ nav .nav-login:hover {
 .login-sub a:hover {
     color: #631010;
 }
-const consent = document.getElementById("reg-consent");
-const regSubmit = document.getElementById("reg-submit");
 
-function oppdaterKnapp() {
-    regSubmit.disabled = !consent.checked;
-}
-
-consent.addEventListener("change", oppdaterKnapp);
-oppdaterKnapp(); // nettleseren kan huske avkrysningen når siden lastes på nytt
 /* ===== Nedtrekksmeny under Arkiv ===== */
 html {
     scroll-behavior: smooth;
