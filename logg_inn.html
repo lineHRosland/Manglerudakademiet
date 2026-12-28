@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="no">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manglerudakademiet</title>
+    <title>Logg inn – Manglerud Gård seniorakademi</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-        <div class="nav">
 
+    <div class="nav">
         <nav>
             <a href="index.html"> Hjem </a>
             <a href="program.html"> Program </a>
@@ -17,19 +17,180 @@
             <a href="om_oss.html"> Arkiv </a>
             <a href="logg_inn.html" class="nav-login">Logg inn</a>
         </nav>
-
     </div>
-    <main>
-        <p> Denne siden er under arbeid.</p>
 
+    <main>
+        <div class="auth">
+
+            <h1 class="auth-title">Medlemmer</h1>
+            <p class="auth-intro">Logg inn for å se økonomi, årsrapporter og referater.</p>
+
+            <div class="auth-card">
+
+                <div class="auth-tabs" role="tablist">
+                    <button type="button" class="auth-tab active" id="tab-login" role="tab"
+                            aria-selected="true" aria-controls="panel-login">Logg inn</button>
+                    <button type="button" class="auth-tab" id="tab-register" role="tab"
+                            aria-selected="false" aria-controls="panel-register">Opprett bruker</button>
+                </div>
+
+                <div class="auth-message" id="auth-message" role="status" aria-live="polite" hidden></div>
+
+                <!-- LOGG INN -->
+                <form class="auth-panel" id="panel-login" novalidate>
+                    <div class="auth-field">
+                        <label for="login-email">E-post</label>
+                        <input type="email" id="login-email" name="email" autocomplete="email" required>
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="login-password">Passord</label>
+                        <div class="auth-password">
+                            <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+                            <button type="button" class="auth-toggle" data-target="login-password"
+                                    aria-label="Vis passord">Vis</button>
+                        </div>
+                    </div>
+
+                    <div class="auth-row">
+                        <a href="#" class="auth-link" id="forgot-link">Glemt passord?</a>
+                    </div>
+
+                    <button type="submit" class="auth-submit">Logg inn</button>
+
+                    <p class="auth-switch">Ikke medlem ennå?
+                        <a href="#" class="auth-link" data-goto="register">Opprett bruker</a>
+                    </p>
+                </form>
+
+                <!-- OPPRETT BRUKER -->
+                <form class="auth-panel" id="panel-register" novalidate hidden>
+                    <div class="auth-two">
+                        <div class="auth-field">
+                            <label for="reg-first">Fornavn</label>
+                            <input type="text" id="reg-first" name="first" autocomplete="given-name" required>
+                        </div>
+                        <div class="auth-field">
+                            <label for="reg-last">Etternavn</label>
+                            <input type="text" id="reg-last" name="last" autocomplete="family-name" required>
+                        </div>
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="reg-email">E-post</label>
+                        <input type="email" id="reg-email" name="email" autocomplete="email" required>
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="reg-password">Passord</label>
+                        <div class="auth-password">
+                            <input type="password" id="reg-password" name="password" autocomplete="new-password" minlength="8" required>
+                            <button type="button" class="auth-toggle" data-target="reg-password"
+                                    aria-label="Vis passord">Vis</button>
+                        </div>
+                        <small>Minst 8 tegn.</small>
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="reg-password2">Gjenta passord</label>
+                        <input type="password" id="reg-password2" name="password2" autocomplete="new-password" required>
+                    </div>
+
+                    <label class="auth-check">
+                        <input type="checkbox" id="reg-consent" required>
+                        <span>Jeg samtykker til at Manglerud Gård seniorakademi lagrer navn og e-post for medlemskapet.</span>
+                    </label>
+
+                    <button type="submit" class="auth-submit">Opprett bruker</button>
+
+                    <p class="auth-note">Nye brukere godkjennes av styret før de får tilgang.</p>
+
+                    <p class="auth-switch">Har du allerede bruker?
+                        <a href="#" class="auth-link" data-goto="login">Logg inn</a>
+                    </p>
+                </form>
+
+            </div>
+        </div>
     </main>
-         <div class="footer">
+
+    <div class="footer">
         <footer>
             <p>Copyright @ 2026 Manglerud Gård seniorakademi | Utviklet av Line Hyggen Rosland</p>
-           
         </footer>
     </div>
-   
-   
+
+<script>
+(function () {
+    const tabs = { login: document.getElementById("tab-login"), register: document.getElementById("tab-register") };
+    const panels = { login: document.getElementById("panel-login"), register: document.getElementById("panel-register") };
+    const message = document.getElementById("auth-message");
+
+    function show(name) {
+        Object.keys(tabs).forEach(k => {
+            const active = k === name;
+            tabs[k].classList.toggle("active", active);
+            tabs[k].setAttribute("aria-selected", active);
+            panels[k].hidden = !active;
+        });
+        message.hidden = true;
+    }
+
+    function say(text, type) {
+        message.textContent = text;
+        message.className = "auth-message " + type;
+        message.hidden = false;
+    }
+
+    tabs.login.addEventListener("click", () => show("login"));
+    tabs.register.addEventListener("click", () => show("register"));
+
+    document.querySelectorAll("[data-goto]").forEach(a =>
+        a.addEventListener("click", e => { e.preventDefault(); show(a.dataset.goto); }));
+
+    document.querySelectorAll(".auth-toggle").forEach(btn =>
+        btn.addEventListener("click", () => {
+            const input = document.getElementById(btn.dataset.target);
+            const visible = input.type === "text";
+            input.type = visible ? "password" : "text";
+            btn.textContent = visible ? "Vis" : "Skjul";
+            btn.setAttribute("aria-label", visible ? "Vis passord" : "Skjul passord");
+        }));
+
+    const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+    panels.login.addEventListener("submit", e => {
+        e.preventDefault();
+        const email = document.getElementById("login-email").value.trim();
+        const pw = document.getElementById("login-password").value;
+        if (!emailOk(email)) return say("Skriv inn en gyldig e-postadresse.", "error");
+        if (!pw) return say("Skriv inn passordet ditt.", "error");
+        // Her kobler vi på selve innloggingen senere.
+        say("Innloggingen er ikke aktivert ennå.", "info");
+    });
+
+    panels.register.addEventListener("submit", e => {
+        e.preventDefault();
+        const first = document.getElementById("reg-first").value.trim();
+        const last = document.getElementById("reg-last").value.trim();
+        const email = document.getElementById("reg-email").value.trim();
+        const pw = document.getElementById("reg-password").value;
+        const pw2 = document.getElementById("reg-password2").value;
+        if (!first || !last) return say("Fyll inn fornavn og etternavn.", "error");
+        if (!emailOk(email)) return say("Skriv inn en gyldig e-postadresse.", "error");
+        if (pw.length < 8) return say("Passordet må ha minst 8 tegn.", "error");
+        if (pw !== pw2) return say("Passordene er ikke like.", "error");
+        if (!document.getElementById("reg-consent").checked) return say("Du må samtykke for å opprette bruker.", "error");
+        // Her kobler vi på selve registreringen senere.
+        say("Registrering er ikke aktivert ennå.", "info");
+    });
+
+    document.getElementById("forgot-link").addEventListener("click", e => {
+        e.preventDefault();
+        say("Tilbakestilling av passord er ikke aktivert ennå.", "info");
+    });
+})();
+</script>
+
 </body>
 </html>
