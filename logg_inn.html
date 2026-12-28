@@ -113,8 +113,8 @@
                             <input type="checkbox" id="reg-consent" required>
                             <span>Jeg samtykker til at seniorakademiet lagrer navn og e-post for medlemskapet.</span>
                         </label>
-
-                        <button type="submit" class="login-submit">Opprett bruker</button>
+                        
+                        <button type="submit" class="login-submit" id="reg-submit" disabled>Opprett bruker</button>
                         <p class="login-note">Når medlemskapet er opprettet og betalingen er mottatt, får du en bekreftelse på e-post.</p>
                     </form>
 
@@ -169,7 +169,15 @@
             btn.classList.toggle("on", hidden);
             btn.setAttribute("aria-label", hidden ? "Skjul passord" : "Vis passord");
         }));
+    const consent = document.getElementById("reg-consent");
+const regSubmit = document.getElementById("reg-submit");
 
+function oppdaterKnapp() {
+    regSubmit.disabled = !consent.checked;
+}
+
+consent.addEventListener("change", oppdaterKnapp);
+oppdaterKnapp(); // nettleseren kan huske avkrysningen når siden lastes på nytt
     const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
     panels.login.addEventListener("submit", e => {
