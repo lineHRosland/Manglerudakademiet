@@ -27,57 +27,110 @@
 
     </div>
     <main>
+        <main>
 
-        <div>
-            <header>
-                <h2>Arkiv</h2>
-                <p>Her finner du tidligere programmer fra Manglerudakademiet. Klikk på ønsket program for å laste ned programmet som PDF.</p>
-            </header>
-            <div class="download-section">
-
-                <a class="download-btn"
-                href="./arkiv/Foredragsholdere_høsten_2026.pdf" target="_blank"
-                download>
-                    Høst 2026
-                </a>
-
-                <a class="download-btn"
-                href="./arkiv/Foredragsholdere_våren_2026.pdf" target="_blank"
-                download>
-                    Vår 2026
-                </a>
-                
-            
-
-                <a class="download-btn"
-                href="./arkiv/Foredragsholdere_høsten_2025.pdf" target="_blank"
-                download>
-                    Høst 2025
-                </a>
-
-                <a class="download-btn"
-                href="./arkiv/Foredragsholdere_våren_2025.pdf" target="_blank"
-                download>
-                    Vår 2025
-                </a>
-
-               
-
-                <a class="download-btn"
-                href="./arkiv/Foredragsholdere_2024.pdf" target="_blank"
-                download>
-                    2024
-                </a>
-
-
-                <a class="download-btn"
-                href="./arkiv/Foredrag_2014-2023.pdf" target="_blank"
-                download>
-                    2014 - 2023
-                </a>
-            </div>
-
+    <header class="arkiv-top">
+        <h1>Arkiv</h1>
+        <p>Programmer, møtereferat og årsrapporter samlet på ett sted.</p>
+        <div class="arkiv-chips">
+            <a href="#foredragsprogram">Foredragsprogram</a>
+            <a href="#motereferat">Møtereferat</a>
+            <a href="#arsrapporter">Årsrapporter</a>
         </div>
+    </header>
+
+    <section class="arkiv-section" id="foredragsprogram">
+        <div class="arkiv-section-head">
+            <h2>Foredragsprogram</h2>
+            <p>Tidligere programmer fra Manglerudakademiet. Klikk på ønsket program for å laste det ned som PDF.</p>
+        </div>
+
+        <div class="download-section">
+            <a class="download-btn" href="./arkiv/Foredragsholdere_høsten_2026.pdf" target="_blank" download>Høst 2026</a>
+            <a class="download-btn" href="./arkiv/Foredragsholdere_våren_2026.pdf" target="_blank" download>Vår 2026</a>
+            <a class="download-btn" href="./arkiv/Foredragsholdere_høsten_2025.pdf" target="_blank" download>Høst 2025</a>
+            <a class="download-btn" href="./arkiv/Foredragsholdere_våren_2025.pdf" target="_blank" download>Vår 2025</a>
+            <a class="download-btn" href="./arkiv/Foredragsholdere_2024.pdf" target="_blank" download>2024</a>
+            <a class="download-btn" href="./arkiv/Foredrag_2014-2023.pdf" target="_blank" download>2014 - 2023</a>
+        </div>
+    </section>
+
+    <section class="arkiv-section" id="motereferat">
+        <div class="arkiv-section-head">
+            <h2>Møtereferat</h2>
+            <p>Referater fra årsmøter og styremøter.</p>
+        </div>
+        <div class="arkiv-list" id="list-motereferat"></div>
+    </section>
+
+    <section class="arkiv-section" id="arsrapporter">
+        <div class="arkiv-section-head">
+            <h2>Årsrapporter</h2>
+            <p>Foreningens årsrapporter, nyeste først.</p>
+        </div>
+        <div class="arkiv-list" id="list-arsrapporter"></div>
+    </section>
+
+</main>
+
+<script>
+/* Legg til nye dokumenter her: én linje per dokument. PDF-en legges i mappen «dokumenter».
+   Eksemplene er plassholdere. Bytt dem ut med egne filer. */
+const MOTEREFERAT = [
+    { år: 2026, tittel: "Referat fra årsmøtet 2026", undertekst: "Årsmøte",             fil: "dokumenter/referat_aarsmoete_2026.pdf" },
+    { år: 2026, tittel: "Referat fra styremøte",     undertekst: "Styremøte, vår 2026", fil: "dokumenter/referat_styremote_var_2026.pdf" },
+    { år: 2025, tittel: "Referat fra årsmøtet 2025", undertekst: "Årsmøte",             fil: "dokumenter/referat_aarsmoete_2025.pdf" }
+];
+
+const ARSRAPPORTER = [
+    { år: 2025, tittel: "Årsrapport 2025", undertekst: "Vedtatt på årsmøtet", fil: "dokumenter/aarsrapport_2025.pdf" },
+    { år: 2024, tittel: "Årsrapport 2024", undertekst: "Vedtatt på årsmøtet", fil: "dokumenter/aarsrapport_2024.pdf" }
+];
+
+(function () {
+    const ikon = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><polyline points="14 3 14 8 19 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>';
+    const nedIkon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><polyline points="7 11 12 16 17 11"/><path d="M5 21h14"/></svg>';
+
+    function tegn(id, data) {
+        const boks = document.getElementById(id);
+        if (!data.length) {
+            boks.innerHTML = '<p class="doc-empty">Ingen dokumenter er lagt ut ennå.</p>';
+            return;
+        }
+        data.slice().sort((a, b) => b.år - a.år).forEach(d => {
+            const rad = document.createElement("div");
+            rad.className = "doc-row";
+
+            const i = document.createElement("div");
+            i.className = "doc-icon";
+            i.innerHTML = ikon;
+
+            const tekst = document.createElement("div");
+            const h = document.createElement("p");
+            h.className = "doc-title";
+            h.textContent = d.tittel;
+            const m = document.createElement("p");
+            m.className = "doc-meta";
+            m.textContent = [d.år, d.undertekst].filter(Boolean).join(" · ");
+            tekst.append(h, m);
+
+            const a = document.createElement("a");
+            a.className = "doc-download";
+            a.href = d.fil;
+            a.target = "_blank";
+            a.rel = "noopener";
+            a.setAttribute("download", "");
+            a.innerHTML = nedIkon + "<span>Last ned</span>";
+
+            rad.append(i, tekst, a);
+            boks.appendChild(rad);
+        });
+    }
+
+    tegn("list-motereferat", MOTEREFERAT);
+    tegn("list-arsrapporter", ARSRAPPORTER);
+})();
+</script>
 
     </main>
      <div class="footer">
