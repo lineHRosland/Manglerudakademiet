@@ -210,7 +210,63 @@ updateSlider();
         </footer>
 
     </div>
-   
+<script>
+/* Bytter automatisk «neste arrangement» på forsiden.
+   Kilde: .event-kortene med data-date i program.html.
+   Bytter kl. 18:00 norsk tid på arrangementsdagen, uavhengig av besøkendes tidssone. */
+(function () {
+    const SWITCH_HOUR = 18;
+    const container = document.querySelector(".neste_arrangement");
+    if (!container) return;
+
+    function osloNow() {
+        const parts = new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Europe/Oslo",
+            year: "numeric", month: "2-digit", day: "2-digit",
+            hour: "2-digit", hourCycle: "h23"
+        }).formatToParts(new Date());
+        const get = type => parts.find(p => p.type === type).value;
+        return { date: get("year") + "-" + get("month") + "-" + get("day"), hour: parseInt(get("hour"), 10) };
+    }
+
+    function isUpcoming(eventDate, now) {
+        return eventDate > now.date || (eventDate === now.date && now.hour < SWITCH_HOUR);
+    }
+
+    let events = null;
+    let shownDate = null;
+
+    function render() {
+        if (!events) return;
+        const now = osloNow();
+        const next = events.find(e => isUpcoming(e.dataset.date, now));
+        const key = next ? next.dataset.date : "none";
+        if (key === shownDate) return;
+        shownDate = key;
+
+        container.innerHTML = "";
+        if (next) {
+            container.appendChild(document.importNode(next, true));
+        } else {
+            const p = document.createElement("p");
+            p.innerHTML = "Nytt program kommer snart. Se <a href=\"program.html\">Program</a> eller <a href=\"om_oss.html\">Arkiv</a>.";
+            container.appendChild(p);
+        }
+    }
+
+    fetch("program.html", { cache: "no-cache" })
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(html => {
+            const doc = new DOMParser().parseFromString(html, "text/html");
+            events = Array.from(doc.querySelectorAll(".event[data-date]"))
+                .sort((a, b) => a.dataset.date.localeCompare(b.dataset.date));
+            if (!events.length) { events = null; return; }
+            render();
+            setInterval(render, 60000);
+        })
+        .catch(() => { /* Beholder arrangementet som står i HTML-en */ });
+})();
+</script>   
    
 </body>
 </html>
