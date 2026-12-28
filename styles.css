@@ -1268,3 +1268,11 @@ nav .nav-login:hover {
         gap: 0;
     }
 }
+.login-sub a {
+    color: #3D1A0D;
+    text-decoration: underline;
+}
+
+.login-sub a:hover {
+    color: #631010;
+}
