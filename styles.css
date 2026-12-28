@@ -603,5 +603,28 @@ nav a:hover {
 }
 
 
+/* Tredelt arrangement: foredragsholder | tekst | tema.
+   Gjelder bare kort med to .event-image. Kort med ett bilde er uendret. */
+.event:has(.event-image ~ .event-image) .event-image {
+    flex: 1;
+    min-width: 0;
+}
+
+.event:has(.event-image ~ .event-image) .event-image img {
+    max-width: 100%;
+}
+
+.event:has(.event-image ~ .event-image) .eventleft-content,
+.event:has(.event-image ~ .event-image) .eventright-content {
+    flex: 2;
+    min-width: 0;
+}
+
+.event:has(.event-image ~ .event-image) .eventright-content h3,
+.event:has(.event-image ~ .event-image) .eventright-content p,
+.event:has(.event-image ~ .event-image) .eventright-content h5 {
+    text-align: left;
+}
+
 
 
