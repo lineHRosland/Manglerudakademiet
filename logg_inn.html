@@ -134,8 +134,8 @@
     const panels = { login: document.getElementById("panel-login"), register: document.getElementById("panel-register") };
     const texts = {
         login:    ["Logg inn", "Velkommen tilbake. Skriv inn opplysningene dine."],
-        register: ["Opprett bruker", "Fyll inn opplysningene under for å registrere deg som medlem. Medlemskapet må også betales. Se <a href="medlemskap_priser.html"> Medlemskap og priser </a>
- "]
+        register: ["Opprett bruker", 'Fyll inn opplysningene under for å registrere deg som medlem. Medlemskapet må også betales. Se <a href="medlemskap_priser.html">Medlemskap og priser</a>.']
+
     };
     const message = document.getElementById("login-message");
 
@@ -147,7 +147,7 @@
             panels[k].hidden = !active;
         });
         document.getElementById("login-heading").textContent = texts[name][0];
-        document.getElementById("login-sub").textContent = texts[name][1];
+        document.getElementById("login-sub").innerHTML = texts[name][1];
         message.hidden = true;
     }
 
