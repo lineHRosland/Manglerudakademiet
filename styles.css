@@ -952,3 +952,319 @@ nav .nav-login:hover {
     .auth-card { padding: 22px; }
     .auth-two { flex-direction: column; gap: 0; }
 }
+/* ===== Logg inn-siden ===== */
+.login-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 1050px;
+    min-height: 620px;
+    margin: 60px auto 0 auto;
+
+    border: 1px solid #e5e5e5;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.10);
+}
+
+/* Venstre side: bilde med brun overlay */
+.login-visual {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    background:
+        linear-gradient(to top, rgba(61, 26, 13, 0.92) 0%, rgba(61, 26, 13, 0.35) 55%, rgba(61, 26, 13, 0.10) 100%),
+        url("images/hjem/Manglerud-gard.png") center / cover no-repeat;
+}
+
+.login-visual-text {
+    padding: 40px;
+}
+
+.login-visual-text h2 {
+    margin: 0 0 12px 0;
+    color: #FFFFFF;
+    font-size: 32px;
+    text-align: left;
+}
+
+.login-visual-text p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 17px;
+    text-align: left;
+}
+
+/* Høyre side: skjema */
+.login-side {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 56px;
+    background: #FFFFFF;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 380px;
+}
+
+.login-box h2 {
+    margin: 0 0 8px 0;
+    font-size: 32px;
+    text-align: left;
+}
+
+.login-sub {
+    margin: 0 0 28px 0;
+    font-size: 16px;
+    color: #666666;
+    text-align: left;
+}
+
+/* Bryter mellom Logg inn og Opprett bruker */
+.login-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+    padding: 4px;
+    background: #f4efec;
+    border-radius: 10px;
+}
+
+.login-tab {
+    flex: 1;
+    padding: 10px 0;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+
+    font-family: "Rethink Sans", sans-serif;
+    font-size: 15px;
+    color: #666666;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.login-tab:hover {
+    color: #3D1A0D;
+}
+
+.login-tab.active {
+    background: #FFFFFF;
+    color: #3D1A0D;
+    font-weight: 500;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.login-panel[hidden],
+.login-message[hidden] {
+    display: none;
+}
+
+.login-field {
+    margin-bottom: 18px;
+}
+
+.login-field label,
+.login-label-row label {
+    display: block;
+    margin-bottom: 6px;
+
+    font-family: "Rethink Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333333;
+}
+
+.login-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.login-field input[type="text"],
+.login-field input[type="email"],
+.login-field input[type="password"] {
+    width: 100%;
+    box-sizing: border-box;
+    height: 48px;
+    padding: 0 14px;
+
+    font-family: "Rethink Sans", sans-serif;
+    font-size: 16px;
+    color: #333333;
+
+    background: #FFFFFF;
+    border: 1px solid #d9d9d9;
+    border-radius: 10px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-field input::placeholder {
+    color: #a3a3a3;
+}
+
+.login-field input:focus {
+    outline: none;
+    border-color: #3D1A0D;
+    box-shadow: 0 0 0 4px rgba(61, 26, 13, 0.12);
+}
+
+.login-password {
+    position: relative;
+}
+
+.login-password input {
+    padding-right: 48px;
+}
+
+.login-eye {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: none;
+    border: none;
+    color: #666666;
+    cursor: pointer;
+}
+
+.login-eye:hover {
+    color: #3D1A0D;
+}
+
+.login-eye .eye-slash {
+    display: none;
+}
+
+.login-eye.on .eye-slash {
+    display: block;
+}
+
+.login-link {
+    font-family: "Rethink Sans", sans-serif;
+    font-size: 14px;
+    color: #3D1A0D;
+    text-decoration: none;
+}
+
+.login-link:hover {
+    color: #631010;
+    text-decoration: underline;
+}
+
+.login-two {
+    display: flex;
+    gap: 14px;
+}
+
+.login-two .login-field {
+    flex: 1;
+    min-width: 0;
+}
+
+.login-check {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 4px 0 22px 0;
+
+    font-family: "Rethink Sans", sans-serif;
+    font-size: 14px;
+    line-height: 135%;
+    color: #333333;
+}
+
+.login-check input {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    accent-color: #3D1A0D;
+}
+
+.login-submit {
+    width: 100%;
+    height: 50px;
+    margin-top: 6px;
+
+    background: #3D1A0D;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+
+    font-family: "Rethink Sans", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.login-submit:hover {
+    background: #631010;
+    transform: translateY(-1px);
+}
+
+.login-submit:focus-visible {
+    outline: 3px solid rgba(61, 26, 13, 0.35);
+    outline-offset: 2px;
+}
+
+.login-note {
+    margin: 14px 0 0 0;
+    font-size: 13px;
+    color: #666666;
+    text-align: center;
+}
+
+.login-message {
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    border-radius: 10px;
+
+    font-family: "Rethink Sans", sans-serif;
+    font-size: 14px;
+    line-height: 135%;
+}
+
+.login-message.error {
+    background: #fbeaea;
+    color: #631010;
+    border: 1px solid #e8bcbc;
+}
+
+.login-message.info {
+    background: #f4efec;
+    color: #3D1A0D;
+    border: 1px solid #e3d8d3;
+}
+
+/* Nettbrett og mobil: bildet skjules, skjemaet får hele bredden */
+@media (max-width: 860px) {
+    .login-wrap {
+        grid-template-columns: 1fr;
+        margin: 30px 16px 0 16px;
+        min-height: 0;
+    }
+
+    .login-visual {
+        display: none;
+    }
+
+    .login-side {
+        padding: 32px 22px;
+    }
+}
+
+@media (max-width: 420px) {
+    .login-two {
+        flex-direction: column;
+        gap: 0;
+    }
+}
