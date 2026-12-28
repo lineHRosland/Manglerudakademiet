@@ -1285,3 +1285,238 @@ function oppdaterKnapp() {
 
 consent.addEventListener("change", oppdaterKnapp);
 oppdaterKnapp(); // nettleseren kan huske avkrysningen når siden lastes på nytt
+/* ===== Nedtrekksmeny under Arkiv ===== */
+html {
+    scroll-behavior: smooth;
+}
+
+.nav-dropdown {
+    position: relative;
+    padding: 12px 0; /* gjør at musen ikke mister menyen på vei ned */
+}
+
+.nav-dropdown-toggle::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-left: 8px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg) translateY(-2px);
+    transition: transform 0.2s ease;
+}
+
+.nav-dropdown:hover .nav-dropdown-toggle::after,
+.nav-dropdown:focus-within .nav-dropdown-toggle::after {
+    transform: rotate(225deg) translateY(-2px);
+}
+
+.nav-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: -16px;
+    z-index: 50;
+    min-width: 220px;
+    padding: 8px;
+
+    background: #FFFFFF;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+nav .nav-dropdown-menu a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+nav .nav-dropdown-menu a:hover {
+    background: #f4efec;
+    color: #3D1A0D;
+}
+
+/* ===== Arkiv-siden ===== */
+.arkiv-top {
+    max-width: 700px;
+    margin: 70px auto 0 auto;
+    padding: 0 24px;
+    text-align: center;
+}
+
+.arkiv-top h1 {
+    margin: 0 0 8px 0;
+}
+
+.arkiv-top p {
+    color: #666666;
+}
+
+.arkiv-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.arkiv-chips a {
+    padding: 9px 18px;
+    background: #f4efec;
+    color: #3D1A0D;
+    border-radius: 999px;
+
+    font-family: "Rethink Sans", sans-serif;
+    font-size: 15px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.arkiv-chips a:hover {
+    background: #3D1A0D;
+    color: #FFFFFF;
+}
+
+.arkiv-section {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 90px 24px 0 24px;
+    scroll-margin-top: 10px;
+}
+
+.arkiv-section + .arkiv-section {
+    margin-top: 70px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.arkiv-section-head {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.arkiv-section-head h2 {
+    margin: 0 0 12px 0;
+}
+
+.arkiv-section-head h2::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin: 16px auto 0 auto;
+    background: #3D1A0D;
+    border-radius: 2px;
+}
+
+.arkiv-section-head p {
+    max-width: 620px;
+    margin: 0 auto;
+    color: #666666;
+}
+
+.arkiv-section .download-section {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.arkiv-list {
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+/* Dokumentrader */
+.doc-row {
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 12px;
+    padding: 18px 22px;
+
+    background: #FFFFFF;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.doc-row:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.doc-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: #f4efec;
+    color: #3D1A0D;
+    border-radius: 10px;
+}
+
+.doc-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    color: #000000;
+    text-align: left;
+}
+
+.doc-meta {
+    margin: 4px 0 0 0;
+    font-size: 14px;
+    color: #666666;
+    text-align: left;
+}
+
+.doc-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+
+    background: #3D1A0D;
+    color: #FFFFFF;
+    border-radius: 8px;
+
+    font-family: "Rethink Sans", sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.doc-download:hover {
+    background: #631010;
+    transform: translateY(-1px);
+}
+
+.doc-empty {
+    color: #666666;
+}
+
+@media (max-width: 640px) {
+    .doc-row {
+        grid-template-columns: 48px 1fr;
+    }
+
+    .doc-download {
+        grid-column: 1 / -1;
+        justify-content: center;
+    }
+}
