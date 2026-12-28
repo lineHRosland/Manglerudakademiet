@@ -701,3 +701,21 @@ nav a:hover {
 .event-image--flere[data-pos="end"] .slide-next {
     display: none;
 }
+/* Logg inn-knapp i toppmenyen: helt til høyre, skilt fra de andre lenkene */
+nav .nav-login {
+    margin-left: auto;
+    padding: 8px 22px;
+
+    color: #FFFFFF;
+    background-color: #3D1A0D;
+    border-radius: 8px;
+
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+nav .nav-login:hover {
+    color: #FFFFFF;
+    background-color: #631010;
+    transform: translateY(-1px);
+}
