@@ -2,28 +2,12 @@
 // Ingen registrering og ingen "glemt passord": administrator oppretter brukeren
 // og bytter passord i Firebase-konsollen.
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { auth } from "./firebase-oppsett.js";
 import {
-    getAuth,
-    setPersistence,
-    browserSessionPersistence,
     signInWithEmailAndPassword,
     signOut,
     onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-
-// Denne konfigurasjonen er ikke hemmelig. Den kan ligge åpent i koden.
-const firebaseConfig = {
-    apiKey: "AIzaSyDMQ9CL_3ogSEj2jiclRCSzDxrqV_4vVeU",
-    authDomain: "manglerudakademiet.firebaseapp.com",
-    projectId: "manglerudakademiet",
-    storageBucket: "manglerudakademiet.firebasestorage.app",
-    messagingSenderId: "577426395916",
-    appId: "1:577426395916:web:a1939c90df498fa9d8af29"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
 
 const skjema = document.getElementById("panel-login");
 const innlogget = document.getElementById("panel-innlogget");
@@ -60,9 +44,6 @@ function feilTekst(kode) {
     }
 }
 
-// Innloggingen varer bare mens fanen er åpen
-await setPersistence(auth, browserSessionPersistence);
-
 skjema.addEventListener("submit", async (hendelse) => {
     hendelse.preventDefault();
     melding.hidden = true;
@@ -84,14 +65,13 @@ skjema.addEventListener("submit", async (hendelse) => {
 loggUt.addEventListener("click", () => signOut(auth));
 
 onAuthStateChanged(auth, (bruker) => {
-    skjema.hidden = !!bruker;
-    innlogget.hidden = !bruker;
+    // Innlogget bruker sendes rett til medlemslisten
     if (bruker) {
-        overskrift.textContent = "Du er logget inn";
-        undertekst.textContent = "Velkommen til medlemsområdet.";
-        melding.hidden = true;
-    } else {
-        overskrift.textContent = "Logg inn";
-        undertekst.textContent = "Velkommen tilbake. Skriv inn opplysningene dine.";
+        location.replace("medlemsliste.html");
+        return;
     }
+    skjema.hidden = false;
+    innlogget.hidden = true;
+    overskrift.textContent = "Logg inn";
+    undertekst.textContent = "Velkommen tilbake. Skriv inn opplysningene dine.";
 });
