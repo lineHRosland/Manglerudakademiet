@@ -19,8 +19,8 @@
                 <div class="nav-dropdown-menu">
                     <a href="om_oss.html#foredragsprogram">Foredragsprogram</a>
                     <a href="om_oss.html#motereferat">Møtereferat</a>
-                    <a href="om_oss.html#arsrapporter">Årsrapporter</a>
-                    <a href="om_oss.html#okonomi">Økonomi</a>
+                    <a href="om_oss.html#arsmoter">Årsmøte</a>
+                    <a href="om_oss.html#vedtekter">Vedtekter</a>
                 </div>
             </div>
             <a href="logg_inn.html" class="nav-login">Logg inn</a>
@@ -32,12 +32,12 @@
 
     <header class="arkiv-top">
         <h1>Arkiv</h1>
-        <p>Programmer, møtereferat, årsrapporter og regnskap samlet på ett sted.</p>
+        <p>Programmer, årsmøter og vedtekter samlet på ett sted.</p>
         <div class="arkiv-chips">
             <a href="#foredragsprogram">Foredragsprogram</a>
             <a href="#motereferat">Møtereferat</a>
-            <a href="#arsrapporter">Årsrapporter</a>
-            <a href="#okonomi">Økonomi</a>
+            <a href="#arsmoter">Årsmøter</a>
+            <a href="#vedtekter">Vedtekter</a>
         </div>
     </header>
     <section class="arkiv-section" id="foredragsprogram">
@@ -62,20 +62,20 @@
         </div>
     </section>
 
-    <section class="arkiv-section" id="arsrapporter">
+    <section class="arkiv-section" id="arsmoter">
         <div class="arkiv-section-head">
-            <h2>Årsrapporter</h2>
-            <p>Foreningens årsrapporter, nyeste først.</p>
+            <h2>Årsmøter</h2>
+            <p>Foreningens årsmøter, nyeste først.</p>
         </div>
-        <div class="arkiv-list" id="list-arsrapporter"></div>
+        <div class="arkiv-list" id="list-arsmoter"></div>
     </section>
 
-    <section class="arkiv-section" id="okonomi">
+    <section class="arkiv-section" id="vedtekter">
         <div class="arkiv-section-head">
-            <h2>Økonomi</h2>
-            <p>Foreningens regnskap, nyeste først.</p>
+            <h2>Vedtekter</h2>
+            <p>Foreningens vedtekter, nyeste først.</p>
         </div>
-        <div class="arkiv-list" id="list-regnskap"></div>
+        <div class="arkiv-list" id="list-vedtekter"></div>
     </section>
 
 
@@ -110,7 +110,7 @@ const FORELESNINGSPROGRAM = [
     { år: 2023, tittel: "Program 2014–2023", undertekst: "Foredragsholdere", fil: "./arkiv/Foredrag_2014-2023.pdf" }
 ];
 
-const REGNSKAP = [
+const VEDTEKTER = [
     { år: 2025, tittel: "Regnskap 2025",           undertekst: "Godkjent av årsmøtet", fil: "dokumenter/regnskap_2025.pdf" },
     { år: 2024, tittel: "Regnskap 2024",           undertekst: "Godkjent av årsmøtet", fil: "dokumenter/regnskap_2024.pdf" },
     { år: 2026, tittel: "Budsjett 2026",           undertekst: "Vedtatt av årsmøtet",  fil: "dokumenter/budsjett_2026.pdf" },
@@ -158,9 +158,9 @@ const REGNSKAP = [
     }
 
     tegn("list-motereferat", MOTEREFERAT);
-    tegn("list-arsrapporter", ARSRAPPORTER);
+    tegn("list-arsmoter", ARSRAPPORTER);
     tegn("list-foredrag", FORELESNINGSPROGRAM);
-    tegn("list-regnskap", REGNSKAP);
+    tegn("list-vedtekter", VEDTEKTER);
 })();
 </script>
         <script type="module" src="auth-nav.js"></script>
