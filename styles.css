@@ -12,8 +12,15 @@ body {
 
 main {
     flex: 1;
+    
 }
-
+.nav-bruker {
+    color: #FFFFFF;
+    opacity: 0.85;
+    margin-right: 0.75rem;
+    font-size: 0.95rem;
+    align-self: center;
+}
 .header p {
     max-width: 800px;
     margin-left: auto;
@@ -1519,10 +1526,4 @@ nav .nav-dropdown-menu a:hover {
     cursor: not-allowed;
     transform: none;
 }
-.nav-bruker {
-    color: #FFFFFF;
-    opacity: 0.85;
-    margin-right: 0.75rem;
-    font-size: 0.95rem;
-    align-self: center;
-}
+
