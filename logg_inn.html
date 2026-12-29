@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logg inn – Manglerud Gård seniorakademi</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="nav">
+        <nav>
+            <a href="index.html"> Hjem </a>
+            <a href="program.html"> Program </a>
+            <a href="medlemskap_priser.html"> Medlemskap og priser </a>
+            <a href="kontakt.html"> Kontakt oss </a>
+            <div class="nav-dropdown">
+                <a href="om_oss.html" class="nav-dropdown-toggle">Arkiv</a>
+                <div class="nav-dropdown-menu">
+                    <a href="om_oss.html#foredragsprogram">Foredragsprogram</a>
+                    <a href="om_oss.html#motereferat">Møtereferat</a>
+                    <a href="om_oss.html#arsrapporter">Årsrapporter</a>
+                </div>
+            </div>
+            <a href="okonomi_regnskap.html"> Økonomi </a>
+            <a href="logg_inn.html" class="nav-login">Logg inn</a>
+        </nav>
+    </div>
+
+    <main>
+        <div class="login-wrap">
+
+            <div class="login-visual">
+                <div class="login-visual-text">
+                    <h2>Velkommen til seniorakademiet</h2>
+           
+                </div>
+            </div>
+
+            <div class="login-side">
+                <div class="login-box">
+
+                    <h2 id="login-heading">Logg inn</h2>
+                    <p class="login-sub" id="login-sub">Velkommen tilbake. Skriv inn opplysningene dine.</p>
+
+                    <div class="login-message" id="login-message" role="status" aria-live="polite" hidden></div>
+
+                    <!-- LOGG INN -->
+                    <form class="login-panel" id="panel-login" novalidate>
+                        <div class="login-field">
+                            <label for="login-email">E-post</label>
+                            <input type="email" id="login-email" autocomplete="email" placeholder="navn@eksempel.no" required>
+                        </div>
+
+                        <div class="login-field">
+                            <label for="login-password">Passord</label>
+                            <div class="login-password">
+                                <input type="password" id="login-password" autocomplete="current-password" placeholder="Passord" required>
+                                <button type="button" class="login-eye" data-target="login-password" aria-label="Vis passord">
+                                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                        <line class="eye-slash" x1="3" y1="3" x2="21" y2="21"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="login-submit" id="login-submit">Logg inn</button>
+                    </form>
+
+                    <!-- VISES NÅR MAN ER LOGGET INN -->
+                    <div class="login-panel" id="panel-innlogget" hidden>
+                        <button type="button" class="login-submit" id="logout-button">Logg ut</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="footer">
+        <footer>
+            <p>Copyright @ 2026 Manglerud Gård seniorakademi | Utviklet av Line Hyggen Rosland</p>
+        </footer>
+    </div>
+
+<script>
+/* Vis/skjul passord. Selve innloggingen ligger i innlogging.js (Firebase). */
+document.querySelectorAll(".login-eye").forEach(btn =>
+    btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.target);
+        const hidden = input.type === "password";
+        input.type = hidden ? "text" : "password";
+        btn.classList.toggle("on", hidden);
+        btn.setAttribute("aria-label", hidden ? "Skjul passord" : "Vis passord");
+    }));
+</script>
+<script type="module" src="innlogging.js"></script>
+
+</body>
+</html>
