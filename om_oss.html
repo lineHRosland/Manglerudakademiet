@@ -55,7 +55,7 @@
     <section class="arkiv-section" id="motereferat">
         <div class="arkiv-section-head">
             <h2>Møtereferat</h2>
-            <p>Referater fra årsmøter og styremøter.</p>
+           
         </div>
         <div class="arkiv-list" id="list-motereferat">
             
@@ -91,14 +91,13 @@
 /* Legg til nye dokumenter her: én linje per dokument. PDF-en legges i mappen «dokumenter».
    Eksemplene er plassholdere. Bytt dem ut med egne filer. */
 const MOTEREFERAT = [
-    { år: 2026, tittel: "Referat fra årsmøtet 2026", undertekst: "Årsmøte",             fil: "dokumenter/referat_aarsmoete_2026.pdf" },
-    { år: 2026, tittel: "Referat fra styremøte",     undertekst: "Styremøte, vår 2026", fil: "dokumenter/referat_styremote_var_2026.pdf" },
-    { år: 2025, tittel: "Referat fra årsmøtet 2025", undertekst: "Årsmøte",             fil: "dokumenter/referat_aarsmoete_2025.pdf" }
+    
 ];
 
 const ARSRAPPORTER = [
-    { år: 2025, tittel: "Årsrapport 2025", undertekst: "Vedtatt på årsmøtet", fil: "dokumenter/aarsrapport_2025.pdf" },
-    { år: 2024, tittel: "Årsrapport 2024", undertekst: "Vedtatt på årsmøtet", fil: "dokumenter/aarsrapport_2024.pdf" }
+        { år: 2026, tittel: "Protokoll 2026", undertekst: "", fil: "./arkiv/Protokoll fra årsmøte 17.02.26.pdf" },
+
+    { år: 2025, tittel: "Årsmelding 2025", undertekst: "", fil: "./arkiv/Manglerud gård seniorakademi - årsmelding 2025.pdf" }
 ];
 const FORELESNINGSPROGRAM = [
     { år: 2027, tittel: "Vår 2027",          undertekst: "Foredragsholdere", fil: "./arkiv/Foredragsholdere_våren_2027.pdf" },
@@ -111,11 +110,8 @@ const FORELESNINGSPROGRAM = [
 ];
 
 const VEDTEKTER = [
-    { år: 2025, tittel: "Regnskap 2025",           undertekst: "Godkjent av årsmøtet", fil: "dokumenter/regnskap_2025.pdf" },
-    { år: 2024, tittel: "Regnskap 2024",           undertekst: "Godkjent av årsmøtet", fil: "dokumenter/regnskap_2024.pdf" },
-    { år: 2026, tittel: "Budsjett 2026",           undertekst: "Vedtatt av årsmøtet",  fil: "dokumenter/budsjett_2026.pdf" },
-    { år: 2025, tittel: "Budsjett 2025",           undertekst: "Vedtatt av årsmøtet",  fil: "dokumenter/budsjett_2025.pdf" },
-    { år: 2025, tittel: "Revisjonsberetning 2025", undertekst: "Revisors beretning",   fil: "dokumenter/revisjon_2025.pdf" }
+    { tittel: "Vedtekter",           undertekst: "", fil: "./arkiv/Vedtekter Manglerud gård seniorakademi.pdf" }
+ 
 ];
 (function () {
     const ikon = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><polyline points="14 3 14 8 19 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>';
