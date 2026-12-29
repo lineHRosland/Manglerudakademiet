@@ -28,7 +28,6 @@
         <section class="arkiv-section">
             <div class="ml-verktoy">
                 <p class="ml-teller" id="ml-teller"></p>
-                <button type="button" class="ml-knapp" id="ml-rediger-knapp">Rediger medlemsliste</button>
             </div>
 
             <div class="ml-tabell-wrap">
@@ -49,8 +48,9 @@
 
             <p class="doc-empty ml-status" id="ml-status" hidden></p>
 
-            <div class="ml-pluss-wrap">
+            <div class="ml-under">
                 <button type="button" class="ml-pluss" id="ml-pluss" title="Legg til medlem" aria-label="Legg til medlem" hidden>+</button>
+                <button type="button" class="ml-knapp" id="ml-rediger-knapp">Rediger medlemsliste</button>
             </div>
         </section>
     </main>
@@ -88,10 +88,9 @@ const ikoner = {
 
 const visNavn = (d) => [d.fornavn, d.etternavn].filter(Boolean).join(" ");
 
-// Sortering: alfabetisk på fornavn, og etternavn som nummer to
+// Sortering: alfabetisk på navnet slik det vises (fornavn og etternavn), så også rader med bare etternavn havner riktig
 function sorter(a, b) {
-    return (a.fornavn || "").localeCompare(b.fornavn || "", "nb")
-        || (a.etternavn || "").localeCompare(b.etternavn || "", "nb");
+    return visNavn(a).localeCompare(visNavn(b), "nb", { sensitivity: "base" });
 }
 
 function tekstCelle(tekst) {
@@ -223,9 +222,9 @@ async function lagreRad(tr) {
     const etternavnFelt = tr.querySelector('[data-felt="etternavn"]');
     const fornavn = fornavnFelt.value.trim();
     const etternavn = etternavnFelt.value.trim();
-    if (!fornavn || !etternavn) {
-        (fornavn ? etternavnFelt : fornavnFelt).focus();
-        alert("Fornavn og etternavn må fylles ut.");
+    if (!fornavn && !etternavn) {
+        fornavnFelt.focus();
+        alert("Fyll ut minst fornavn eller etternavn.");
         return;
     }
     const data = {
