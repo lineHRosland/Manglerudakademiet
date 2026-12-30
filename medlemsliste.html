@@ -459,7 +459,7 @@ document.querySelector("#ml-tabell thead").addEventListener("click", (e) => {
 });
 oppdaterSortKnapper();
 
-// Kopierer alle e-postadresser (uten dobbeltnavn) med semikolon mellom, så man kan lime dem inn i Blindkopi
+// Kopierer alle e-postadresser
 epostKnapp.addEventListener("click", async () => {
     const adresser = [...new Set(
         [...rader.querySelectorAll('tr[data-modus="vis"]')]
@@ -473,9 +473,9 @@ epostKnapp.addEventListener("click", async () => {
     const tekst = adresser.join("; ");
     try {
         await navigator.clipboard.writeText(tekst);
-        alert(`${adresser.length} e-postadresser er kopiert. Lim dem inn i feltet «Blindkopi (BCC)» i e-posten din, så ser ikke mottakerne hverandres adresser.`);
+        alert(`${adresser.length} e-postadresser er kopiert.`);
     } catch (feil) {
-        window.prompt("Kopier adressene under (Ctrl+C), og lim dem inn i «Blindkopi (BCC)»:", tekst);
+        window.prompt("Kopier adressene under (Ctrl+C), og lim dem inn i.", tekst);
     }
 });
 
