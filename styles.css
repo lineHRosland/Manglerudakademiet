@@ -1927,6 +1927,17 @@ nav .nav-dropdown-menu a:hover {
     }
 }
 
+/* Styremedlem-avkrysning under navnet i redigeringsmodus */
+.ml-styret-valg {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    font-size: 13px;
+    color: #333333;
+    white-space: nowrap;
+}
+
 /* Sorteringsknapper i kolonneoverskriftene */
 .sorter-knapp {
     margin-left: 4px;
@@ -2042,6 +2053,38 @@ nav .nav-dropdown-menu a:hover {
     }
 
     .info {
+        margin-top: 60px;
+    }
+
+    /* Kontakt oss: styremedlemmene står under hverandre på mobil */
+    .leader-card {
+        width: 100%;
+        max-width: 420px;
+        margin: 0 auto 40px auto;
+    }
+
+    .board {
+        margin: 50px auto;
+        padding: 0 16px;
+    }
+
+    .board-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .board-card {
+        width: 100%;
+    }
+
+    .board-title {
+        font-size: 28px;
+        padding: 0 16px;
+    }
+
+    /* Neste arrangement: overskrift og kort */
+    .neste_arrangement_tittel {
+        text-align: center;
         margin-top: 60px;
     }
 

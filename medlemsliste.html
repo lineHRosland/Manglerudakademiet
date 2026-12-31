@@ -34,7 +34,7 @@
             <a href="program.html"> Program </a>
             <a href="medlemskap_priser.html"> Medlemskap og priser </a>
             <a href="kontakt.html"> Kontakt oss </a>
-             <div class="nav-dropdown">
+            <div class="nav-dropdown">
                 <a href="om_oss.html" class="nav-dropdown-toggle">Arkiv</a>
                 <div class="nav-dropdown-menu">
                     <a href="om_oss.html#foredragsprogram">Foredragsprogram</a>
@@ -61,7 +61,9 @@
                 </div>
                 <div class="ml-verktoy-knapper">
                     <button type="button" class="ml-knapp sekundaer" id="ml-print-knapp">Skriv ut tabell</button>
-                    <button type="button" class="ml-knapp sekundaer" id="ml-epost-knapp">Kopier e-postadresser</button>
+                    <button type="button" class="ml-knapp sekundaer" id="ml-kopier-alle">Kopier alle</button>
+                    <button type="button" class="ml-knapp sekundaer" id="ml-kopier-uten-styret">Kopier alle unntatt styret</button>
+                    <button type="button" class="ml-knapp sekundaer" id="ml-kopier-styret">Kopier kun styret</button>
                 </div>
             </div>
 
@@ -117,7 +119,9 @@ const statusEl = document.getElementById("ml-status");
 const redigerKnapp = document.getElementById("ml-rediger-knapp");
 const plussKnapp = document.getElementById("ml-pluss");
 const printKnapp = document.getElementById("ml-print-knapp");
-const epostKnapp = document.getElementById("ml-epost-knapp");
+const kopierAlleKnapp = document.getElementById("ml-kopier-alle");
+const kopierUtenStyretKnapp = document.getElementById("ml-kopier-uten-styret");
+const kopierStyretKnapp = document.getElementById("ml-kopier-styret");
 const obsEl = document.getElementById("ml-obs");
 let redigerer = false;
 let lastet = false;
@@ -205,7 +209,15 @@ function navnRedigerCelle(d) {
         inputFelt("text", "fornavn", d.fornavn, "Fornavn", "Fornavn"),
         inputFelt("text", "etternavn", d.etternavn, "Etternavn", "Etternavn")
     );
-    td.append(navnFelt);
+    // Styremedlem-avkrysning ligger under navnet, så tabellen ikke blir bredere
+    const label = document.createElement("label");
+    label.className = "ml-styret-valg";
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = !!d.styremedlem;
+    box.dataset.felt = "styremedlem";
+    label.append(box, "Styremedlem");
+    td.append(navnFelt, label);
     return td;
 }
 
@@ -324,7 +336,8 @@ async function lagreRad(tr) {
         epost: tr.querySelector('[data-felt="epost"]').value.trim(),
         telefon: tr.querySelector('[data-felt="telefon"]').value.trim(),
         betalt: tr.querySelector('[data-felt="betalt"]').checked,
-        merknad: tr.querySelector('[data-felt="merknad"]').value.trim()
+        merknad: tr.querySelector('[data-felt="merknad"]').value.trim(),
+        styremedlem: tr.querySelector('[data-felt="styremedlem"]').checked
     };
 
     const knapp = tr.querySelector(".ml-rund.lagre");
@@ -411,7 +424,8 @@ async function lastInn() {
                 epost: m.epost || "",
                 telefon: m.telefon || "",
                 betalt: !!m.betalt,
-                merknad: m.merknad || ""
+                merknad: m.merknad || "",
+                styremedlem: !!m.styremedlem
             };
             byggRad(tr, data, "vis");
             rader.append(tr);
@@ -452,7 +466,7 @@ redigerKnapp.addEventListener("click", () => {
 plussKnapp.addEventListener("click", () => {
     const tr = document.createElement("tr");
     rader.append(tr);
-    byggRad(tr, { fornavn: "", etternavn: "", epost: "", telefon: "", betalt: false, merknad: "" }, "rediger");
+    byggRad(tr, { fornavn: "", etternavn: "", epost: "", telefon: "", betalt: false, merknad: "", styremedlem: false }, "rediger");
     tr.querySelector('[data-felt="fornavn"]').focus();
     tr.scrollIntoView({ behavior: "smooth", block: "center" });
     oppdaterTeller();
@@ -467,25 +481,30 @@ document.querySelector("#ml-tabell thead").addEventListener("click", (e) => {
 });
 oppdaterSortKnapper();
 
-// Kopierer alle e-postadresser
-epostKnapp.addEventListener("click", async () => {
-    const adresser = [...new Set(
-        [...rader.querySelectorAll('tr[data-modus="vis"]')]
-            .map(tr => tr._data.epost)
-            .filter(Boolean)
-    )];
+// Kopierer e-postadresser for valgt gruppe, med semikolon mellom
+async function kopierEpost(velg, gruppenavn) {
+    const medlemmer = [...rader.querySelectorAll('tr[data-modus="vis"]')]
+        .map(tr => tr._data)
+        .filter(velg);
+    const adresser = [...new Set(medlemmer.map(d => d.epost).filter(Boolean))];
+    const utenEpost = medlemmer.filter(d => !d.epost).length;
     if (adresser.length === 0) {
-        alert("Ingen medlemmer har e-post registrert.");
+        alert(`Ingen i gruppen «${gruppenavn}» har e-post registrert.`);
         return;
     }
     const tekst = adresser.join("; ");
+    const obs = utenEpost > 0 ? ` ${utenEpost} i gruppen mangler e-post og er ikke med.` : "";
     try {
         await navigator.clipboard.writeText(tekst);
-        alert(`${adresser.length} e-postadresser er kopiert.`);
+        alert(`${adresser.length} e-postadresser er kopiert (${gruppenavn}).${obs} Lim dem inn i feltet «Til» i e-posten din. Adressene er skilt med semikolon.`);
     } catch (feil) {
-        window.prompt("Kopier adressene under (Ctrl+C), og lim dem inn i.", tekst);
+        window.prompt("Kopier adressene under (Ctrl+C), og lim dem inn i feltet «Til»:", tekst);
     }
-});
+}
+
+kopierAlleKnapp.addEventListener("click", () => kopierEpost(() => true, "alle"));
+kopierUtenStyretKnapp.addEventListener("click", () => kopierEpost(d => !d.styremedlem, "alle unntatt styret"));
+kopierStyretKnapp.addEventListener("click", () => kopierEpost(d => d.styremedlem, "kun styret"));
 
 // Venter til innloggingen er klar, så Firestore-reglene får med brukeren
 onAuthStateChanged(auth, (bruker) => {
