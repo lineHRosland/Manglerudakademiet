@@ -95,6 +95,12 @@
             text-align: left;
         }
         .ep-knapper { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+        .ep-epost-boks {
+            border: 1px solid #e6dcd6;
+            background: #f4efec;
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+        }
         .ep-notat {
             text-align: left;
             color: #555555;
@@ -203,10 +209,13 @@
                             <a class="ep-knapp" id="ep-lenke" target="_blank" rel="noopener" hidden>Åpne e-post og sjekk innboksen</a>
                         </div>
                     </div>
-                    <div class="ep-gruppe">
-                        <span class="ep-gruppe-tittel">Medlemmer</span>
+                    <div class="ep-gruppe ep-epost-boks">
+                        <span class="ep-gruppe-tittel">E-postadresser til medlemmer</span>
+                        <p class="ep-notat">Kopierer adressene med semikolon mellom, slik at du kan lime dem inn i feltet «Til» eller BCC i e-posten.</p>
                         <div class="ep-knapper">
-                            <button type="button" class="ep-knapp" id="ep-medlemmer">Kopier e-postadresser til medlemmer</button>
+                            <button type="button" class="ep-knapp" id="ml-kopier-alle">Kopier alle</button>
+                            <button type="button" class="ep-knapp" id="ml-kopier-uten-styret">Kopier alle unntatt styret</button>
+                            <button type="button" class="ep-knapp" id="ml-kopier-styret">Kopier kun styret</button>
                         </div>
                     </div>
                 </div>
@@ -252,7 +261,9 @@ const passordEl = document.getElementById("ep-passord");
 const visKnapp = document.getElementById("ep-vis");
 const notatEl = document.getElementById("ep-notat");
 const lenkeEl = document.getElementById("ep-lenke");
-const medlemKnapp = document.getElementById("ep-medlemmer");
+const kopierAlleKnapp = document.getElementById("ml-kopier-alle");
+const kopierUtenStyretKnapp = document.getElementById("ml-kopier-uten-styret");
+const kopierStyretKnapp = document.getElementById("ml-kopier-styret");
 
 let verdier = { bruker: "", passord: "" };
 let synlig = false;
@@ -313,21 +324,22 @@ async function lastInn() {
     }
 }
 
-// Kopierer alle medlemmenes e-postadresser (uten dobbeltnavn), likt som på medlemslisten
-medlemKnapp.addEventListener("click", async () => {
+// Kopierer e-postadresser for valgt gruppe av medlemmer, med semikolon mellom (samme som på medlemslisten)
+async function kopierEpost(velg, gruppenavn) {
     try {
         const snap = await getDocs(collection(db, "medlemmer"));
-        const adresser = [...new Set(
-            snap.docs.map(d => (d.data().epost || "").trim()).filter(Boolean)
-        )];
+        const medlemmer = snap.docs.map(d => d.data()).filter(velg);
+        const adresser = [...new Set(medlemmer.map(d => (d.epost || "").trim()).filter(Boolean))];
+        const utenEpost = medlemmer.filter(d => !(d.epost || "").trim()).length;
         if (adresser.length === 0) {
-            alert("Ingen medlemmer har e-post registrert.");
+            alert(`Ingen i gruppen «${gruppenavn}» har e-post registrert.`);
             return;
         }
         const tekst = adresser.join("; ");
+        const obs = utenEpost > 0 ? ` ${utenEpost} i gruppen mangler e-post og er ikke med.` : "";
         try {
             await navigator.clipboard.writeText(tekst);
-            alert(`${adresser.length} e-postadresser er kopiert. Lim dem inn i feltet «Til» i e-posten din. Adressene er skilt med semikolon.`);
+            alert(`${adresser.length} e-postadresser er kopiert (${gruppenavn}).${obs} Lim dem inn i feltet «Til» i e-posten din. Adressene er skilt med semikolon.`);
         } catch (feil) {
             window.prompt("Kopier adressene under (Ctrl+C), og lim dem inn i feltet «Til»:", tekst);
         }
@@ -335,7 +347,11 @@ medlemKnapp.addEventListener("click", async () => {
         console.error(feil);
         alert("Kunne ikke hente medlemmene. Sjekk at du er innlogget.");
     }
-});
+}
+
+kopierAlleKnapp.addEventListener("click", () => kopierEpost(() => true, "alle"));
+kopierUtenStyretKnapp.addEventListener("click", () => kopierEpost(d => !d.styremedlem, "alle unntatt styret"));
+kopierStyretKnapp.addEventListener("click", () => kopierEpost(d => d.styremedlem === true, "kun styret"));
 
 // Venter til innloggingen er klar, så Firestore-reglene får med brukeren
 onAuthStateChanged(auth, (bruker) => {
