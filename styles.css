@@ -2026,6 +2026,11 @@ nav .nav-dropdown-menu a:hover {
     }
 }
 
+/* Viktig melding: skjules helt hvis avsnittet er tomt (<p></p> uten mellomrom eller tekst) */
+.viktig_melding:not(:has(p:not(:empty))) {
+    display: none;
+}
+
 /* ===== Mobiltilpasning (lagt til uten å endre eksisterende regler) ===== */
 @media (max-width: 768px) {
     /* Menyen: lenkene brytes over flere linjer i stedet for å gå utenfor skjermen */
