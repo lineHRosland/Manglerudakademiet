@@ -2201,3 +2201,7 @@ nav .nav-dropdown-menu a:hover {
         opacity: 1;
     }
 }
+
+.ml-epost-knapper {
+    justify-content: center;
+}
