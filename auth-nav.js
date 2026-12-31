@@ -20,6 +20,9 @@ const navnVisning = Object.assign(document.createElement("span"), { className: "
 loggInn.before(navnVisning);
 
 onAuthStateChanged(auth, async (bruker) => {
+    // Elementer merket data-kun-innlogget (f.eks. Møtereferat) vises bare for innloggede
+    document.querySelectorAll("[data-kun-innlogget]").forEach(el => { el.style.display = bruker ? "" : "none"; });
+
     if (!bruker) {
         if (beskyttet) location.replace("logg_inn.html");
         return;
